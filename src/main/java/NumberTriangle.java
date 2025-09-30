@@ -88,8 +88,16 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
-        return -1;
+        NumberTriangle cur = this;
+        for (int i = 0; i < path.length(); i++) {
+            char ch = path.charAt(i);
+            if (ch == 'l') {
+                cur = cur.left;
+            } else { // ch == 'r'
+                cur = cur.right;
+            }
+        }
+        return cur.root;
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -111,6 +119,7 @@ public class NumberTriangle {
 
 
         // TODO define any variables that you want to use to store things
+        java.util.List<int[]> rows = new java.util.ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -121,13 +130,33 @@ public class NumberTriangle {
 
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
-
-            // TODO process the line
-
-            //read the next line
+            String trimmed = line.trim();
+            if (!trimmed.isEmpty()) {
+                String[] parts = trimmed.split("\\s+");
+                int[] arr = new int[parts.length];
+                for (int i = 0; i < parts.length; i++) {
+                    arr[i] = Integer.parseInt(parts[i]);
+                }
+                rows.add(arr);
+            }
             line = br.readLine();
         }
         br.close();
+        NumberTriangle[] lower = null;
+        for (int r = rows.size() - 1; r >= 0; r--) {
+            int[] arr = rows.get(r);
+            NumberTriangle[] cur = new NumberTriangle[arr.length];
+            for (int j = 0; j < arr.length; j++) {
+                NumberTriangle node = new NumberTriangle(arr[j]);
+                if (lower != null) {
+                    node.setLeft(lower[j]);
+                    node.setRight(lower[j + 1]);
+                }
+                cur[j] = node;
+            }
+            lower = cur;
+        }
+        top = lower[0]; // 顶点
         return top;
     }
 
