@@ -118,7 +118,6 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
         java.util.List<int[]> rows = new java.util.ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
